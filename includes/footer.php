@@ -1,80 +1,110 @@
-<?php
-// LOGIKA DINAMIS: Deteksi folder agar link tidak 404 (Sesuai logika sebelumnya)
+<?php 
+// LOGIKA DINAMIS: Deteksi folder agar link tidak 404
 $current_dir = dirname($_SERVER['PHP_SELF']);
 $base_url = (basename($current_dir) == 'user' || basename($current_dir) == 'admin') ? "../" : "";
 ?>
 
 <style>
-    .main-footer {
-        background: rgba(0, 0, 0, 0.95);
-        border-top: 1px solid rgba(233, 30, 99, 0.3); /* Garis pink tipis */
-        padding: 80px 0 30px;
-        margin-top: 50px;
-        position: relative; /* Agar z-index berfungsi */
-        z-index: 1000;      /* Memastikan footer di lapisan depan */
+    :root {
+        --gold: #c5a059;
+        --dark-obsidian: #050505;
+        --soft-gold: #e4be77;
     }
+
+    .main-footer {
+        background: var(--dark-obsidian);
+        border-top: 1px solid rgba(197, 160, 89, 0.2); 
+        padding: 80px 0 30px;
+        margin-top: 80px;
+        position: relative;
+        z-index: 1000;
+        font-family: 'Outfit', sans-serif;
+    }
+
     .footer-logo {
         font-size: 1.8rem;
         font-weight: 900;
-        letter-spacing: -1px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
     }
+
     .footer-link {
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(255, 255, 255, 0.5);
         text-decoration: none;
         transition: 0.3s;
         display: block;
         margin-bottom: 12px;
-        font-weight: 500;
-        position: relative;
-        z-index: 1001;
+        font-weight: 400;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
     }
+
     .footer-link:hover {
-        color: #e91e63;
-        padding-left: 8px;
+        color: var(--gold);
+        padding-left: 10px;
     }
+
     .social-icon {
         width: 45px;
         height: 45px;
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(197, 160, 89, 0.05);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border-radius: 12px;
-        color: white;
-        margin-right: 10px;
+        border-radius: 0px; 
+        color: var(--gold);
+        margin-right: 12px;
         transition: 0.3s;
         text-decoration: none;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(197, 160, 89, 0.2);
     }
+
     .social-icon:hover {
-        background: #00f2ff;
+        background: var(--gold);
         color: black;
         transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 242, 255, 0.3);
+        box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
     }
+
     .footer-bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 1px solid rgba(197, 160, 89, 0.1);
         padding-top: 30px;
-        margin-top: 50px;
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 0.9rem;
+        margin-top: 60px;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .footer-heading {
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        font-size: 1rem;
+    }
+
+    .contact-info i {
+        color: var(--gold);
+        font-size: 1.2rem;
     }
 </style>
 
 <footer class="main-footer">
     <div class="container">
-        <div class="row g-4">
+        <div class="row g-5">
             <div class="col-lg-4">
                 <div class="footer-logo mb-4 text-white">
-                    TRINITY <span style="color: #e91e63;">SPORT</span>
+                    CENTRO <span style="color: var(--gold);">ARENA</span>
                 </div>
-                <p class="text-white-50 mb-4 pe-lg-5">
-                    Penyedia layanan booking lapangan olahraga terbaik dan tercepat. Kami mengutamakan kualitas lapangan dan kemudahan akses bagi seluruh pecinta olahraga.
+                <p class="text-white-50 mb-4 pe-lg-5" style="line-height: 1.8; font-size: 0.9rem;">
+                    Penyedia layanan arena olahraga eksklusif dengan fasilitas premium. Kami mengutamakan kualitas arena dan pengalaman berkelas bagi setiap pelanggan kami.
                 </p>
                 <div class="d-flex">
-                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="https://instagram.com/dlysptr01" target="_blank" class="social-icon"><i class="bi bi-instagram"></i></a>
                     <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/6285694261056?text=Halo%20Admin%20Trinity%20Sport,%20saya%20ingin%20tanya%20seputar%20booking%20lapangan." target="_blank" class="social-icon">
+                    <a href="https://wa.me/6285777918674?text=Halo%20Admin%20Centro%20Arena,%20saya%20ingin%20tanya%20seputar%20booking%20lapangan." target="_blank" class="social-icon">
                         <i class="bi bi-whatsapp"></i>
                     </a>
                     <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
@@ -82,7 +112,7 @@ $base_url = (basename($current_dir) == 'user' || basename($current_dir) == 'admi
             </div>
 
             <div class="col-lg-2 col-md-4">
-                <h5 class="fw-bold mb-4 text-white">Navigasi</h5>
+                <h5 class="footer-heading">Navigasi</h5>
                 <a href="<?= $base_url ?>index.php" class="footer-link">Home</a>
                 <a href="<?= $base_url ?>index.php#lapangan" class="footer-link">Arena</a>
                 
@@ -96,28 +126,28 @@ $base_url = (basename($current_dir) == 'user' || basename($current_dir) == 'admi
             </div>
 
             <div class="col-lg-3 col-md-4">
-                <h5 class="fw-bold mb-4 text-white">Jam Buka</h5>
-                <p class="text-white-50 mb-2">Senin - Minggu:</p>
-                <p class="text-info fw-bold mb-4">08:00 AM - 23:00 PM</p>
-                <h5 class="fw-bold mb-2 text-white">Lokasi</h5>
-                <p class="text-white-50 small">Jl. Sport Center No. 12, Kota Olahraga, Indonesia</p>
+                <h5 class="footer-heading">Operational</h5>
+                <p class="text-white-50 mb-2 small" style="letter-spacing: 1px;">SETIAP HARI:</p>
+                <p class="fw-bold mb-4" style="color: var(--gold); letter-spacing: 1px;">08:00 AM - 23:00 PM</p>
+                <h5 class="footer-heading" style="margin-bottom: 10px; font-size: 0.8rem;">Lokasi Arena</h5>
+                <p class="text-white-50 small" style="line-height: 1.6;">Jl. Duri Kosambi No. 29, Cengkareng Timur, Kota Jakarta, Indonesia</p>
             </div>
 
-            <div class="col-lg-3 col-md-4">
-                <h5 class="fw-bold mb-4 text-white">Kontak Kami</h5>
-                <div class="d-flex align-items-start mb-3">
-                    <i class="bi bi-envelope-at text-info me-3 mt-1"></i>
+            <div class="col-lg-3 col-md-4 contact-info">
+                <h5 class="footer-heading">Hubungi Kami</h5>
+                <div class="d-flex align-items-start mb-4">
+                    <i class="bi bi-envelope-paper me-3 mt-1"></i>
                     <div>
-                        <p class="mb-0 text-white small">Email Kami</p>
-                        <p class="text-white-50 small">support@trinitysport.id</p>
+                        <p class="mb-0 text-white small fw-bold">Email Support</p>
+                        <p class="text-white-50 small">concierge@centroarena.id</p>
                     </div>
                 </div>
                 <div class="d-flex align-items-start">
-                    <i class="bi bi-telephone-inbound text-info me-3 mt-1"></i>
+                    <i class="bi bi-telephone-outbound me-3 mt-1"></i>
                     <div>
-                        <p class="mb-0 text-white small">Hubungi Kami</p>
-                        <a href="https://wa.me/6285694261056" target="_blank" class="text-white-50 small text-decoration-none">
-                            +62 856-9426-1056
+                        <p class="mb-0 text-white small fw-bold">Hotline</p>
+                        <a href="https://wa.me/6285777918674" target="_blank" class="text-white-50 small text-decoration-none">
+                            +62 857-7791-8674
                         </a>
                     </div>
                 </div>
@@ -125,7 +155,11 @@ $base_url = (basename($current_dir) == 'user' || basename($current_dir) == 'admi
         </div>
 
         <div class="footer-bottom text-center">
-            <p class="mb-0">&copy; <?= date('Y'); ?> Trinity Sport Center. All Rights Reserved. Built with <i class="bi bi-heart-fill text-danger mx-1"></i> by Trinity Dev.</p>
+            <p class="mb-0">
+                &copy; <?= date('Y'); ?> CENTRO ARENA LUXURY. ALL RIGHTS RESERVED. 
+                <span class="mx-2">|</span> 
+                CRAFTED WITH <i class="bi bi-suit-heart-fill mx-1" style="color: var(--gold);"></i> FOR CHAMPIONS.
+            </p>
         </div>
     </div>
 </footer>

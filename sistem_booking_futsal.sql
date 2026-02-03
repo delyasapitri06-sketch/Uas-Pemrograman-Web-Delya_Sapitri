@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 29, 2026 at 09:11 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Waktu pembuatan: 03 Feb 2026 pada 14.26
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.5.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `booking`
+-- Struktur dari tabel `booking`
 --
 
 CREATE TABLE `booking` (
@@ -44,18 +44,20 @@ CREATE TABLE `booking` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `booking`
+-- Dumping data untuk tabel `booking`
 --
 
 INSERT INTO `booking` (`id_booking`, `kode_booking`, `id_user`, `id_lapangan`, `tanggal`, `jam_mulai`, `jam_selesai`, `total_harga`, `bukti_transfer`, `catatan`, `status`, `bukti_bayar`, `tgl_input`) VALUES
-(1, 'BK20260129294', 4, 1, '2026-01-29', '15:00:00', '00:00:00', 150000, NULL, NULL, 'dikonfirmasi', 'BUKTI_BK20260129294_1769670586.png', '2026-01-29 07:08:37'),
 (2, 'BK20260129936', 8, 1, '2026-01-29', '16:00:00', '00:00:00', 150000, NULL, NULL, 'dikonfirmasi', 'BUKTI_BK20260129936_1769670716.png', '2026-01-29 07:11:40'),
-(3, 'BK20260129157', 7, 1, '2026-01-29', '17:00:00', '00:00:00', 150000, NULL, NULL, 'dikonfirmasi', 'BUKTI_BK20260129157_1769670795.png', '2026-01-29 07:12:45');
+(4, 'BK20260130611', 8, 2, '2026-01-30', '22:00:00', '00:00:00', 150000, NULL, NULL, 'batal', 'BUKTI_BK20260130611_1769746529.jpeg', '2026-01-30 04:15:12'),
+(5, 'BK20260203103', 8, 1, '2026-02-03', '17:00:00', '00:00:00', 150000, NULL, NULL, 'dikonfirmasi', 'BUKTI_BK20260203103_1770081603.png', '2026-02-03 01:16:56'),
+(6, 'BK20260203788', 6, 2, '2026-02-03', '14:00:00', '00:00:00', 150000, NULL, NULL, 'dikonfirmasi', NULL, '2026-02-03 01:24:51'),
+(7, 'BK20260203392', 8, 8, '2026-02-03', '21:00:00', '00:00:00', 250000, NULL, NULL, 'dikonfirmasi', NULL, '2026-02-03 02:07:36');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `lapangan`
+-- Struktur dari tabel `lapangan`
 --
 
 CREATE TABLE `lapangan` (
@@ -67,19 +69,19 @@ CREATE TABLE `lapangan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `lapangan`
+-- Dumping data untuk tabel `lapangan`
 --
 
 INSERT INTO `lapangan` (`id_lapangan`, `nama_lapangan`, `jenis`, `harga_per_jam`, `foto`) VALUES
-(1, 'Lapangan Futsal A', 'futsal', 150000, 'lapangan_futsalA.jpg'),
-(2, 'Lapangan Futsal B', 'futsal', 150000, 'lapangan_1768973806.jpg'),
-(3, 'Lapangan Badminton 1', 'badminton', 50000, 'lapangan_1768973901.jpg'),
-(4, 'Lapangan Badminton 2', 'badminton', 50000, 'lapangan_1768973909.jpg');
+(1, 'Lapangan Futsal Finnil', 'futsal', 200000, '1770082310_finnil.jpeg'),
+(2, 'Lapangan Futsal Rumput', 'futsal', 150000, '1770082327_rumput.jpeg'),
+(7, 'Lapangan Futsal Puzzle', 'futsal', 230000, 'lapangan_1770082365.jpeg'),
+(8, 'Lapangan Futsal Puzzle 2', 'futsal', 250000, 'lapangan_1770082415.jpeg');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Struktur dari tabel `users`
 --
 
 CREATE TABLE `users` (
@@ -93,22 +95,19 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Dumping data untuk tabel `users`
 --
 
 INSERT INTO `users` (`id_user`, `nama`, `email`, `password`, `no_hp`, `role`, `created_at`) VALUES
-(4, 'Theresia', 'shintatheresia51@gmail.com', '$2y$10$spAFT8638MR4fd.BWNQbVu7pty5qB26ODzOV1q7JgKqBLIOc1Vx0q', '087777777777', 'user', '2026-01-22 10:23:11'),
 (6, 'Admin Trinity', 'admin1@gmail.com', '$2y$10$ZWIyrTxmMuCCiUmo7wSFzO/wUVzpVOewV09/vOJ1Qji0swm.j4Y4O', NULL, 'admin', '2026-01-24 08:07:59'),
-(7, 'Amel', 'amel2@gmail.com', '$2y$10$X.FkmhXbQZQ4vjSE3UoYiOQkSJcbIf9z5puqbWfVtVM8afF8E8Mbu', NULL, 'user', '2026-01-24 15:11:53'),
-(8, 'Delya', 'delya2@gmail.com', '$2y$10$th6prVrAltNRHLsgpRYYnOkc7NEyVl0ALi1IHC13N86qE18NeiT0.', NULL, 'user', '2026-01-24 15:12:14'),
-(9, 'Cha', 'cha@gmail.com', '$2y$10$0ruLJcJPLBhR9Fxd/0G.yOpy7UTk2olDK3Xc3Fjzbn5M1GYtRsg5a', NULL, 'user', '2026-01-24 15:17:29');
+(8, 'Delya', 'delya2@gmail.com', '$2y$10$th6prVrAltNRHLsgpRYYnOkc7NEyVl0ALi1IHC13N86qE18NeiT0.', NULL, 'user', '2026-01-24 15:12:14');
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `booking`
+-- Indeks untuk tabel `booking`
 --
 ALTER TABLE `booking`
   ADD PRIMARY KEY (`id_booking`),
@@ -117,46 +116,46 @@ ALTER TABLE `booking`
   ADD KEY `id_lapangan` (`id_lapangan`);
 
 --
--- Indexes for table `lapangan`
+-- Indeks untuk tabel `lapangan`
 --
 ALTER TABLE `lapangan`
   ADD PRIMARY KEY (`id_lapangan`);
 
 --
--- Indexes for table `users`
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
 
 --
--- AUTO_INCREMENT for table `booking`
+-- AUTO_INCREMENT untuk tabel `booking`
 --
 ALTER TABLE `booking`
-  MODIFY `id_booking` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_booking` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- AUTO_INCREMENT for table `lapangan`
+-- AUTO_INCREMENT untuk tabel `lapangan`
 --
 ALTER TABLE `lapangan`
-  MODIFY `id_lapangan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_lapangan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- Constraints for dumped tables
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
 --
 
 --
--- Constraints for table `booking`
+-- Ketidakleluasaan untuk tabel `booking`
 --
 ALTER TABLE `booking`
   ADD CONSTRAINT `booking_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE,

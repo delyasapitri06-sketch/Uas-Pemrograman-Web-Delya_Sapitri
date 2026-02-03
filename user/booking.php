@@ -8,7 +8,7 @@ require '../config/database.php';
 $id_lapangan = isset($_GET['id']) ? $_GET['id'] : 0;
 $tgl_pilih = isset($_GET['tgl']) ? $_GET['tgl'] : date('Y-m-d');
 $hari_ini = date('Y-m-d');
-$waktu_sekarang = date('H:i'); // Mengambil jam:menit sekarang (Contoh: 20:27)
+$waktu_sekarang = date('H:i'); 
 
 $query_lap = mysqli_query($conn, "SELECT * FROM lapangan WHERE id_lapangan = '$id_lapangan'");
 $lap = mysqli_fetch_assoc($query_lap);
@@ -20,48 +20,124 @@ include '../includes/header.php';
 ?>
 
 <style>
-    input[type="date"]::-webkit-calendar-picker-indicator {
-        filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
-        cursor: pointer;
-        padding: 5px;
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+
+    body {
+        background-color: #050505;
+        font-family: 'Outfit', sans-serif;
+        color: #e0e0e0;
     }
-    .slot-jam { border: 2px solid #333; background: #111; border-radius: 12px; transition: all 0.2s ease; }
-    .slot-available { border-color: #28a745 !important; cursor: pointer; }
-    .slot-available:hover { background: #28a745 !important; transform: scale(1.05); }
-    .slot-full { border-color: #dc3545 !important; background: #1a0505; }
-    .slot-expired { border-color: #444 !important; background: #080808; opacity: 0.5; }
-    .text-jam { font-size: 1.2rem; color: #fff; font-weight: 800; margin: 0; }
-    .status-tag { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
-    .img-booking { width: 100%; height: 350px; object-fit: cover; border-radius: 20px; border: 2px solid #333; }
+
+    /* Kalender Picker Styling */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(70%) sepia(20%) saturate(1000%) hue-rotate(10deg) brightness(90%) contrast(90%);
+        cursor: pointer;
+    }
+
+    /* Slot Jam Styling */
+    .slot-jam { 
+        border: 1px solid #222; 
+        background: #111; 
+        border-radius: 4px; /* Sharp luxury look */
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Available Slot (Gold Theme) */
+    .slot-available { border-color: #c5a059; cursor: pointer; }
+    .slot-available::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.2), transparent);
+        transition: 0.5s;
+    }
+    .slot-available:hover::after { left: 100%; }
+    .slot-available:hover { 
+        background: #c5a059 !important; 
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+    }
+    .slot-available:hover .text-jam, 
+    .slot-available:hover .status-tag { color: #000 !important; }
+
+    /* Full & Expired Slot */
+    .slot-full { border-color: #444; background: #1a1a1a; cursor: not-allowed; }
+    .slot-expired { border-color: #222; background: #080808; opacity: 0.4; cursor: not-allowed; }
+
+    .text-jam { font-size: 1.1rem; color: #fff; font-weight: 700; margin: 0; transition: 0.3s; }
+    .status-tag { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+
+    /* UI Elements */
+    .img-booking { 
+        width: 100%; 
+        height: 450px; 
+        object-fit: cover; 
+        border-radius: 0px; 
+        border: 1px solid #c5a059; 
+    }
+    .price-badge {
+        color: #c5a059;
+        font-size: 1.8rem;
+        font-weight: 900;
+    }
+    .date-form {
+        background: #111 !important;
+        border: 1px solid #c5a059 !important;
+        color: #c5a059 !important;
+        font-weight: 700;
+        border-radius: 0;
+    }
 </style>
 
-<div class="container mt-5 pt-5">
-    <div class="row align-items-center mb-4 g-3">
+<div class="container mt-5 pt-5 pb-5">
+    <div class="row align-items-end mb-5 g-4 animate__animated animate__fadeIn">
         <div class="col-md-7">
-            <h1 class="fw-bold text-white text-uppercase m-0"><?= $lap['nama_lapangan']; ?></h1>
-            <h4 class="text-success fw-bold m-0">Rp <?= number_format($lap['harga_per_jam'], 0, ',', '.'); ?> <span class="text-white-50 fs-6 fw-normal">/ Jam</span></h4>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="../index.php" class="text-white-50 text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item active text-gold" aria-current="page" style="color: #c5a059;">Reservation</li>
+                </ol>
+            </nav>
+            <h1 class="display-4 fw-900 text-white text-uppercase m-0" style="letter-spacing: 2px;">
+                <?= $lap['nama_lapangan']; ?>
+            </h1>
+            <div class="price-badge">
+                IDR <?= number_format($lap['harga_per_jam'], 0, ',', '.'); ?> 
+                <span class="text-white-50 fs-6 fw-light text-uppercase" style="letter-spacing: 2px;">/ Hour</span>
+            </div>
         </div>
         <div class="col-md-5 text-md-end">
-            <div class="d-inline-block text-start" style="max-width: 250px;">
-                <label class="small text-white-50 mb-1 fw-bold">TANGGAL MAIN:</label>
+            <div class="d-inline-block text-start" style="min-width: 250px;">
+                <label class="small text-white-50 mb-2 fw-bold text-uppercase" style="letter-spacing: 1px;">Pilih Tanggal Main:</label>
                 <form action="" method="GET">
                     <input type="hidden" name="id" value="<?= $id_lapangan ?>">
-                    <input type="date" name="tgl" class="form-control bg-dark text-success border-success fw-bold py-2 shadow-none" 
+                    <input type="date" name="tgl" class="form-control date-form py-2 shadow-none" 
                            value="<?= $tgl_pilih ?>" min="<?= $hari_ini ?>" onchange="this.form.submit()">
                 </form>
             </div>
         </div>
     </div>
 
-    <hr class="border-secondary opacity-25 mb-5">
-
     <div class="row g-5">
-        <div class="col-md-5">
-            <img src="/booking-lapangan/assets/images/<?= $lap['foto']; ?>" class="img-booking shadow-lg">
+        <div class="col-lg-5 animate__animated animate__fadeInLeft">
+            <div class="position-relative">
+                <img src="/booking-lapangan/assets/images/<?= $lap['foto']; ?>" class="img-booking shadow-lg">
+                <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.8); padding: 10px 20px; border-left: 4px solid #c5a059;">
+                    <span class="text-white small fw-bold text-uppercase"><?= $lap['jenis']; ?> Arena</span>
+                </div>
+            </div>
         </div>
 
-        <div class="col-md-7">
-            <h5 class="fw-bold mb-4 text-white">JADWAL: <span class="text-success"><?= date('d M Y', strtotime($tgl_pilih)); ?></span></h5>
+        <div class="col-lg-7 animate__animated animate__fadeInRight">
+            <div class="d-flex align-items-center mb-4">
+                <div style="width: 40px; height: 2px; background: #c5a059; margin-right: 15px;"></div>
+                <h5 class="fw-bold m-0 text-white text-uppercase" style="letter-spacing: 2px;">
+                    Schedule for <span style="color: #c5a059;"><?= date('d F Y', strtotime($tgl_pilih)); ?></span>
+                </h5>
+            </div>
             
             <div class="row g-3">
                <?php 
@@ -78,30 +154,39 @@ include '../includes/header.php';
                     $res_cek = mysqli_query($conn, $sql_cek);
                     $is_booked = mysqli_num_rows($res_cek) > 0;
                     
-                    // PERBANDINGAN WAKTU LEBIH PRESISI (Jam & Menit)
-                    // strtotime mengubah label (15:00) dan waktu sekarang (20:27) jadi detik untuk dibandingin
                     $is_past = ($tgl_pilih == $hari_ini && strtotime($label) <= strtotime($waktu_sekarang));
                 ?>
-                    <div class="col-4 col-sm-4 col-md-3">
+                    <div class="col-4 col-md-3">
                         <?php if ($is_booked): ?>
-                            <div class="slot-jam slot-full py-3 text-center">
-                                <p class="text-jam"><?= $label ?></p>
-                                <span class="text-danger status-tag">FULL</span>
+                            <div class="slot-jam slot-full py-4 text-center">
+                                <p class="text-jam text-white-50 opacity-50"><?= $label ?></p>
+                                <span class="text-danger status-tag">OCCUPIED</span>
                             </div>
                         <?php elseif ($is_past): ?>
-                            <div class="slot-jam slot-expired py-3 text-center">
+                            <div class="slot-jam slot-expired py-4 text-center">
                                 <p class="text-jam text-white-50"><?= $label ?></p>
-                                <span class="text-secondary status-tag">LEWAT</span>
+                                <span class="text-secondary status-tag">CLOSED</span>
                             </div>
                         <?php else: ?>
                             <div onclick="<?= $is_logged_in ? "location.href='konfirmasi.php?id=$id_lapangan&jam=$kode&tgl=$tgl_pilih'" : "alertLogin()" ?>" 
-                                 class="slot-jam slot-available py-3 text-center">
+                                 class="slot-jam slot-available py-4 text-center">
                                 <p class="text-jam"><?= $label ?></p>
-                                <span class="text-success status-tag">PESAN</span>
+                                <span class="text-gold status-tag" style="color: #c5a059;">AVAILABLE</span>
                             </div>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
+            </div>
+
+            <div class="mt-5 d-flex gap-4 border-top border-secondary pt-4">
+                <div class="d-flex align-items-center">
+                    <div style="width: 12px; height: 12px; background: #c5a059; margin-right: 8px;"></div>
+                    <span class="small text-white-50">Available</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div style="width: 12px; height: 12px; background: #1a1a1a; border: 1px solid #444; margin-right: 8px;"></div>
+                    <span class="small text-white-50">Booked</span>
+                </div>
             </div>
         </div>
     </div>
@@ -111,13 +196,16 @@ include '../includes/header.php';
 <script>
 function alertLogin() {
     Swal.fire({
-        title: 'Booking Lapangan',
-        text: "Login dulu ya buat amanin jadwalmu!",
-        icon: 'info',
-        confirmButtonColor: '#28a745',
-        confirmButtonText: 'Login Sekarang',
+        title: '<span style="font-family: Outfit; font-weight: 900; text-transform: uppercase;">Akses Terbatas</span>',
+        html: '<p style="font-family: Outfit; color: #aaa;">Silakan masuk ke akun Anda untuk melakukan reservasi di Centro Arena.</p>',
+        background: '#111',
+        icon: 'warning',
+        iconColor: '#c5a059',
+        confirmButtonColor: '#c5a059',
+        confirmButtonText: 'LOGIN SEKARANG',
         showCancelButton: true,
-        cancelButtonText: 'Tutup'
+        cancelButtonText: 'NANTI SAJA',
+        cancelButtonColor: '#333'
     }).then((result) => {
         if (result.isConfirmed) { window.location.href = '../login.php'; }
     })

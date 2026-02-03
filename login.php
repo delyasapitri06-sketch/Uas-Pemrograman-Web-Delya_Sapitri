@@ -29,7 +29,7 @@ if (isset($_POST['login'])) {
             }
             exit();
         } else {
-            $error = "Password salah!";
+            $error = "Kata sandi salah!";
         }
     } else {
         $error = "Email tidak terdaftar!";
@@ -42,69 +42,72 @@ if (isset($_POST['login'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Trinity Sport</title>
+    <title>Masuk | CENTRO ARENA</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@800&display=swap');
-        
+        :root {
+            --gold: #c5a059;
+            --dark-obsidian: #050505;
+        }
+
         body { 
-            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), 
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.9)), 
                         url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1920&auto=format&fit=crop'); 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            color: white; 
+            color: #e0e0e0; 
             height: 100vh; 
             display: flex; 
             align-items: center; 
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Outfit', sans-serif;
             margin: 0;
             overflow: hidden;
         }
 
-        /* STYLE TULISAN TRINITY SPORT SESUAI REQUEST */
-        .brand-trinity {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 800;
-            font-style: italic;
-            font-size: 2rem;
+        .brand-centro {
+            font-weight: 900;
+            font-size: 2.2rem;
             letter-spacing: 2px;
             text-transform: uppercase;
-            background: linear-gradient(to bottom, #ffffff, #bbbbbb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
             display: block;
             line-height: 1;
         }
 
         .brand-sport {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 800;
-            font-style: italic;
-            font-size: 1.8rem;
-            letter-spacing: 4px;
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: 5px;
             text-transform: uppercase;
-            background: linear-gradient(to bottom, #e91e63, #880e4f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold);
             display: block;
             margin-top: 5px;
         }
 
         .card-login { 
-            background: rgba(15, 17, 19, 0.85); 
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(233, 30, 99, 0.4); 
-            border-radius: 25px; 
-            padding: 35px; 
+            background: rgba(10, 10, 10, 0.9); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 160, 89, 0.2); 
+            border-radius: 0px; 
+            padding: 45px 35px; 
             width: 100%; 
-            max-width: 360px; 
+            max-width: 400px; 
             margin: auto; 
-            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative;
             animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .card-login::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold);
         }
 
         @keyframes fadeInUp {
@@ -112,141 +115,131 @@ if (isset($_POST['login'])) {
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        @keyframes shimmer {
-            0% { left: -60%; }
-            100% { left: 150%; }
-        }
-
         .form-control { 
-            background: rgba(255, 255, 255, 0.08) !important; 
-            border: 1px solid rgba(255, 255, 255, 0.15) !important; 
+            background: rgba(255, 255, 255, 0.03) !important; 
+            border: 1px solid rgba(255, 255, 255, 0.1) !important; 
             color: #ffffff !important; 
-            border-radius: 12px; 
+            border-radius: 0px; 
             padding: 12px 15px;
-            transition: 0.3s;
+            transition: 0.4s;
+            font-size: 0.9rem;
         }
         
         .form-control:focus { 
-            border-color: #e91e63 !important; 
+            border-color: var(--gold) !important; 
+            box-shadow: none; 
+            background: rgba(197, 160, 89, 0.05) !important;
             transform: translateX(5px);
-            box-shadow: 0 0 15px rgba(233, 30, 99, 0.2); 
         }
 
-        .btn-pink { 
-            background: #e91e63; 
-            color: white; 
-            border-radius: 12px; 
-            font-weight: 700; 
-            padding: 12px; 
+        .btn-gold { 
+            background: var(--gold); 
+            color: #000; 
+            border-radius: 0px; 
+            font-weight: 800; 
+            padding: 14px; 
             border: none; 
             width: 100%; 
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            font-size: 0.85rem;
             margin-top: 10px;
-            position: relative;
-            overflow: hidden;
         }
 
-        .btn-pink::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 20%;
-            height: 200%;
-            background: rgba(255, 255, 255, 0.25);
-            transform: rotate(30deg);
-            animation: shimmer 3s infinite;
-        }
-
-        .btn-pink:hover { 
-            background: #ff2e7e; 
+        .btn-gold:hover { 
+            background: #e4be77; 
             transform: translateY(-3px); 
-            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.4); 
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); 
         }
 
-        .btn-outline-regis {
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.8rem;
+        .btn-outline-gold {
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            color: var(--gold);
+            border-radius: 0px;
+            font-weight: 700;
+            font-size: 0.75rem;
             padding: 10px;
             text-decoration: none;
             display: block;
             transition: 0.3s;
+            letter-spacing: 1px;
         }
 
-        .btn-outline-regis:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: white;
-            transform: scale(1.02);
+        .btn-outline-gold:hover {
+            background: rgba(197, 160, 89, 0.1);
+            color: #fff;
+            border-color: var(--gold);
         }
 
         .forgot-link {
             display: block;
             text-align: center;
-            margin-top: 15px;
-            color: rgba(255, 255, 255, 0.4);
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.3);
             text-decoration: none;
             font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .forgot-link:hover { color: #e91e63; }
+        .forgot-link:hover { color: var(--gold); }
 
         .error-box {
-            background: rgba(255, 61, 113, 0.2);
-            color: #ff9fb8;
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 20px;
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            padding: 12px;
+            margin-bottom: 25px;
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
         }
 
-        #togglePassword { cursor: pointer; color: rgba(255, 255, 255, 0.5); }
+        #togglePassword { cursor: pointer; color: var(--gold); }
+        label { letter-spacing: 1px; text-transform: uppercase; font-size: 0.7rem !important; }
     </style>
 </head>
 <body>
 
 <div class="card-login text-center" data-aos="zoom-in">
-    <div class="mb-4">
-        <span class="brand-trinity">TRINITY</span>
-        <span class="brand-sport">SPORT</span>
-        <p class="text-white-50 small mt-2" style="font-size: 0.7rem; letter-spacing: 1px;">MANAGEMENT SYSTEM</p>
+    <div class="mb-5">
+        <span class="brand-centro">CENTRO</span>
+        <span class="brand-sport">ARENA</span>
+        <p class="text-white-50 mt-3" style="font-size: 0.6rem; letter-spacing: 3px;">SISTEM MANAJEMEN EKSKLUSIF</p>
     </div>
 
     <?php if($error): ?>
         <div class="error-box">
-            <i class="bi bi-exclamation-circle-fill me-1"></i> <?= $error; ?>
+            <i class="bi bi-exclamation-circle-fill me-2"></i> <?= $error; ?>
         </div>
     <?php endif; ?>
 
     <form action="" method="POST" class="text-start">
         <div class="mb-3">
-            <label class="small mb-1 text-white ms-1">Email Address</label>
-            <input type="email" name="email" class="form-control" placeholder="admin@email.com" required autocomplete="off">
+            <label class="small mb-1 text-white-50 ms-1">Alamat Email</label>
+            <input type="email" name="email" class="form-control" placeholder="nama@email.com" required autocomplete="off">
         </div>
         
         <div class="mb-4">
-            <label class="small mb-1 text-white ms-1">Password</label>
+            <label class="small mb-1 text-white-50 ms-1">Kata Sandi</label>
             <div class="position-relative">
                 <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required style="padding-right: 45px;">
                 <i class="bi bi-eye-slash position-absolute top-50 end-0 translate-middle-y me-3" id="togglePassword"></i>
             </div>
         </div>
 
-        <button type="submit" name="login" class="btn btn-pink">Sign In</button>
+        <button type="submit" name="login" class="btn btn-gold shadow">Masuk Ke Sistem</button>
         
-        <div class="text-center mt-3">
-            <p class="small mb-2" style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">Belum punya akun?</p>
-            <a href="register.php" class="btn btn-outline-regis">
-                BUAT AKUN BARU
+        <div class="text-center mt-4">
+            <p class="small mb-2" style="color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase;">Belum memiliki akun?</p>
+            <a href="register.php" class="btn btn-outline-gold">
+                DAFTAR AKUN BARU
             </a>
         </div>
 
-        <a href="https://wa.me/6285694261056?text=Halo%20Admin,%20saya%20lupa%20password." target="_blank" class="forgot-link">
-            Lupa Password? Hubungi Admin
+        <a href="https://wa.me/6285694261056?text=Halo%20Admin,%20saya%20lupa%20password%20akun%20Centro%20Arena." target="_blank" class="forgot-link">
+            Lupa Kata Sandi? Hubungi Admin
         </a>
     </form>
 </div>

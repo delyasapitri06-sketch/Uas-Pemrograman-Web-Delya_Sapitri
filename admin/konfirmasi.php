@@ -36,7 +36,7 @@ $query = mysqli_query($conn, "SELECT b.*, l.nama_lapangan, u.nama AS nama_pelang
                               $where_sql
                               ORDER BY b.id_booking ASC");
 
-// 5. HITUNG STATISTIK
+// 5. HITUNG STATISTIK (Badge Notif)
 $res_pending = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM booking WHERE status LIKE 'menunggu%'"));
 $res_berhasil = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM booking WHERE status = 'dikonfirmasi' OR status = 'berhasil'"));
 $res_batal = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM booking WHERE status = 'batal'"));
@@ -47,89 +47,136 @@ $res_batal = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Konfirmasi - Trinity Admin</title>
+    <title>Pusat Verifikasi | Centro Arena</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-        body { background-color: #050505; color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
-        .sidebar-admin { background: #000; min-height: 100vh; border-right: 1px solid #222; position: fixed; width: 16%; z-index: 100; }
-        .nav-link { color: rgba(255, 255, 255, 0.4) !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 12px 15px; border-radius: 12px; margin-bottom: 5px; text-decoration: none; display: flex; align-items: center; }
-        .nav-link:hover { color: #00f2ff !important; background: rgba(0, 242, 255, 0.05); transform: translateX(8px); }
-        .nav-link.active { color: #00f2ff !important; background: rgba(0, 242, 255, 0.1); font-weight: 600; }
-
-        /* --- EFEK HOVER & KLIK LOGOUT --- */
-        .nav-link.text-danger:hover { 
-            color: #ff4d4d !important; 
-            background: rgba(255, 77, 77, 0.1) !important; 
-            transform: translateX(8px); 
-        }
-        .nav-link.text-danger:active { 
-            color: #ff0000 !important; 
-            background: rgba(255, 77, 77, 0.2) !important; 
-            transform: scale(0.95);
+        :root {
+            --cyber-blue: #00f2ff;
+            --electric-violet: #7000ff;
+            --deep-space: #060912;
+            --card-bg: #0f172a;
+            --neon-border: rgba(0, 242, 255, 0.15);
         }
 
-        .main-content { margin-left: 16%; padding: 40px; animation: fadeIn 0.8s ease-out; }
-        .card-stat { border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); position: relative; overflow: hidden; height: 100%; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: block; text-decoration: none !important; }
-        .card-stat:hover { transform: translateY(-10px); border-color: #00f2ff; box-shadow: 0 15px 30px rgba(0, 242, 255, 0.2); }
-        .card-stat h2, .card-stat small { color: #ffffff !important; font-weight: 700; }
-        .bg-gradient-pending { background: linear-gradient(45deg, #ff9800, #ff5722); }
-        .bg-gradient-success { background: linear-gradient(45deg, #00b0ff, #004e92); }
-        .bg-gradient-batal { background: linear-gradient(45deg, #333, #111); }
-        .icon-bg { position: absolute; right: -10px; bottom: -10px; font-size: 4.5rem; opacity: 0.25; color: #fff; }
-        .table-card { background: #111; border-radius: 20px; border: 1px solid #222; overflow: hidden; }
-        .img-proof { width: 45px; height: 45px; object-fit: cover; border-radius: 10px; border: 2px solid #00f2ff; transition: 0.3s; }
-        .img-proof:hover { transform: scale(1.1); }
-        .modal-content { background: #111; border: 1px solid #333; border-radius: 25px; color: white; }
+        body { 
+            background-color: var(--deep-space); 
+            color: #f1f5f9; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden; 
+        }
+
+        /* SIDEBAR */
+        .sidebar-admin { 
+            background: var(--card-bg); 
+            min-height: 100vh; 
+            border-right: 1px solid var(--neon-border); 
+            position: fixed; 
+            width: 260px; 
+            z-index: 100; 
+            padding-top: 2rem;
+        }
+
+        .brand-logo {
+            font-weight: 800; color: #fff; padding: 10px 25px; display: block; font-size: 1.5rem; text-decoration: none;
+        }
+
+        .brand-logo span { background: linear-gradient(to right, var(--cyber-blue), var(--electric-violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-link { 
+            color: #94a3b8 !important; transition: 0.3s all; padding: 12px 25px; margin: 4px 15px; border-radius: 12px; display: flex; align-items: center; font-weight: 500; text-decoration: none;
+        }
+        
+        .nav-link:hover { color: var(--cyber-blue) !important; background: rgba(0, 242, 255, 0.05); }
+        .nav-link.active { 
+            color: #fff !important; background: linear-gradient(45deg, rgba(0, 242, 255, 0.2), transparent); border-left: 4px solid var(--cyber-blue);
+        }
+
+        .main-content { margin-left: 260px; padding: 40px; animation: fadeIn 0.8s ease-out; }
+
+        /* WIDGET STATS */
+        .card-stat { 
+            background: var(--card-bg); border-radius: 24px; border: 1px solid var(--neon-border); position: relative; overflow: hidden; height: 100%; transition: 0.4s; display: block; text-decoration: none !important;
+        }
+        .card-stat:hover { transform: translateY(-8px); border-color: var(--cyber-blue); box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1); }
+        
+        .stat-pending { border-bottom: 4px solid #f59e0b; }
+        .stat-success { border-bottom: 4px solid #10b981; }
+        .stat-batal { border-bottom: 4px solid #ef4444; }
+
+        .icon-bg { position: absolute; right: -10px; bottom: -10px; font-size: 5rem; opacity: 0.05; color: #fff; }
+
+        /* TABLE CUSTOM */
+        .table-card { 
+            background: var(--card-bg); border-radius: 24px; border: 1px solid var(--neon-border); overflow: hidden; padding: 10px;
+        }
+        .table thead th { background: rgba(255,255,255,0.02); border: none; padding: 20px; color: #94a3b8; font-size: 0.75rem; letter-spacing: 1px; }
+        .table tbody td { padding: 20px; border-color: rgba(255,255,255,0.05); vertical-align: middle; }
+
+        .img-proof { 
+            width: 50px; height: 50px; object-fit: cover; border-radius: 12px; border: 2px solid var(--cyber-blue); cursor: pointer; transition: 0.3s;
+        }
+        .img-proof:hover { transform: scale(1.15) rotate(3deg); box-shadow: 0 0 15px var(--cyber-blue); }
+
+        /* BUTTONS */
+        .btn-approve { background: #10b981; color: white; border: none; font-weight: 700; border-radius: 10px; }
+        .btn-approve:hover { background: #059669; color: white; }
+        .btn-reject { border: 1px solid #ef4444; color: #ef4444; font-weight: 600; border-radius: 10px; }
+        .btn-reject:hover { background: #ef4444; color: white; }
+
+        .modal-content { background: var(--card-bg); border: 1px solid var(--neon-border); border-radius: 30px; color: white; }
+
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
-<div class="sidebar-admin p-4">
-    <h5 class="fw-bold text-info mb-5">TRINITY ADMIN</h5>
+<div class="sidebar-admin">
+    <a href="dashboard.php" class="brand-logo mb-5">CENTRO<span>ARENA</span></a>
     <div class="nav flex-column">
-        <a href="dashboard.php" class="nav-link mb-2"><i class="bi bi-grid-1x2-fill me-3"></i> Dashboard</a>
-         <a href="lapangan.php" class="nav-link mb-2"><i class="bi bi-trophy-fill me-3"></i> Lapangan
-        <a href="konfirmasi.php" class="nav-link active mb-2 justify-content-between">
-            <div class="d-flex align-items-center"><i class="bi bi-credit-card-2-front-fill me-3"></i> Konfirmasi</div>
+        <a href="dashboard.php" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> RINGKASAN</a>
+        <a href="lapangan.php" class="nav-link"><i class="bi bi-dribbble me-3"></i> DAFTAR ARENA</a>
+        <a href="konfirmasi.php" class="nav-link active justify-content-between">
+            <div class="d-flex align-items-center"><i class="bi bi-patch-check-fill me-3"></i> PERSETUJUAN</div>
             <?php if($res_pending['jml'] > 0): ?>
-                <span class="badge bg-danger rounded-pill" style="font-size: 0.7rem;"><?= $res_pending['jml'] ?></span>
+                <span class="badge bg-danger rounded-pill" style="font-size: 0.6rem;"><?= $res_pending['jml'] ?></span>
             <?php endif; ?>
         </a>
-        <a href="laporan.php" class="nav-link mb-2"><i class="bi bi-file-earmark-bar-graph-fill me-3"></i> Laporan</a>
-        <hr class="border-secondary my-4">
-        <a href="../logout.php" class="nav-link text-danger"><i class="bi bi-box-arrow-left me-3"></i> Logout</a>
+        <a href="laporan.php" class="nav-link"><i class="bi bi-bar-chart-line-fill me-3"></i> LAPORAN</a>
+        <div class="mt-auto mb-4">
+            <hr style="border-color: rgba(255,255,255,0.05); margin: 20px 15px;">
+            <a href="../logout.php" class="nav-link text-danger"><i class="bi bi-box-arrow-right me-3"></i> KELUAR</a>
+        </div>
     </div>
 </div>
 
 <div class="main-content">
     <div class="mb-5">
-        <h3 class="fw-bold text-white mb-0">Manajemen <span class="text-info">Konfirmasi</span></h3>
-        <p class="text-white-50 small">Verifikasi pembayaran yang masuk dari user secara real-time.</p>
+        <h2 class="fw-800 text-white mb-1">PUSAT <span class="text-info">VERIFIKASI</span></h2>
+        <p class="text-white-50 small">Proses pembayaran masuk dan validasi keaslian transaksi.</p>
     </div>
 
     <div class="row mb-5 g-4">
         <div class="col-md-4">
-            <a href="konfirmasi.php?filter=menunggu" class="card-stat bg-gradient-pending p-4">
-                <small>PERLU DICEK</small>
-                <h2 class="mt-2 text-white"><?= $res_pending['jml'] ?> Booking</h2>
-                <i class="bi bi-hourglass-split icon-bg"></i>
+            <a href="konfirmasi.php?filter=menunggu" class="card-stat stat-pending p-4">
+                <div class="text-warning small fw-bold mb-2">MENUNGGU TINJAUAN</div>
+                <h3 class="m-0 fw-800"><?= $res_pending['jml'] ?> <span class="fs-6 fw-normal text-white-50">Pesanan</span></h3>
+                <i class="bi bi-clock-history icon-bg"></i>
             </a>
         </div>
         <div class="col-md-4">
-            <a href="konfirmasi.php?filter=berhasil" class="card-stat bg-gradient-success p-4">
-                <small>DISETUJUI</small>
-                <h2 class="mt-2 text-white"><?= $res_berhasil['jml'] ?> Booking</h2>
-                <i class="bi bi-check-circle-fill icon-bg"></i>
+            <a href="konfirmasi.php?filter=berhasil" class="card-stat stat-success p-4">
+                <div class="text-success small fw-bold mb-2">TERVALIDASI</div>
+                <h3 class="m-0 fw-800"><?= $res_berhasil['jml'] ?> <span class="fs-6 fw-normal text-white-50">Berhasil</span></h3>
+                <i class="bi bi-shield-check icon-bg"></i>
             </a>
         </div>
         <div class="col-md-4">
-            <a href="konfirmasi.php?filter=batal" class="card-stat bg-gradient-batal p-4">
-                <small>DIBATALKAN</small>
-                <h2 class="mt-2 text-white"><?= $res_batal['jml'] ?> Booking</h2>
-                <i class="bi bi-x-circle icon-bg"></i>
+            <a href="konfirmasi.php?filter=batal" class="card-stat stat-batal p-4">
+                <div class="text-danger small fw-bold mb-2">DITOLAK</div>
+                <h3 class="m-0 fw-800"><?= $res_batal['jml'] ?> <span class="fs-6 fw-normal text-white-50">Dibatalkan</span></h3>
+                <i class="bi bi-x-octagon icon-bg"></i>
             </a>
         </div>
     </div>
@@ -138,11 +185,11 @@ $res_batal = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM
         <div class="table-responsive">
             <table class="table table-dark table-hover mb-0 align-middle">
                 <thead>
-                    <tr class="text-white-50 small">
-                        <th class="ps-4">PELANGGAN</th>
-                        <th>JADWAL</th>
-                        <th class="text-center">BUKTI</th>
-                        <th>TOTAL</th>
+                    <tr>
+                        <th class="ps-4">PELANGGAN & REFERENSI</th>
+                        <th>DETAIL JADWAL</th>
+                        <th class="text-center">BUKTI BAYAR</th>
+                        <th>TOTAL HARGA</th>
                         <th class="text-center">AKSI</th>
                     </tr>
                 </thead>
@@ -152,54 +199,62 @@ $res_batal = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM
                         <tr>
                             <td class="ps-4">
                                 <div class="fw-bold text-white"><?= htmlspecialchars($row['nama_pelanggan']) ?></div>
-                                <small class="text-info">#<?= $row['kode_booking'] ?></small>
+                                <code class="text-info" style="font-size: 0.75rem;">REF: <?= $row['kode_booking'] ?></code>
                             </td>
                             <td>
-                                <small class="text-white-50 d-block"><?= date('d M Y', strtotime($row['tanggal'])) ?></small>
-                                <span class="badge bg-dark border border-secondary text-info"><?= $row['jam_mulai'] ?> WIB</span>
+                                <div class="small text-white fw-600"><?= date('D, d M Y', strtotime($row['tanggal'])) ?></div>
+                                <div class="text-white-50" style="font-size: 0.8rem;"><i class="bi bi-clock me-1"></i><?= $row['jam_mulai'] ?> WIB</div>
                             </td>
                             <td class="text-center">
                                 <?php if($row['bukti_bayar']): ?>
-                                    <img src="../assets/images/<?= $row['bukti_bayar'] ?>" class="img-proof shadow" data-bs-toggle="modal" data-bs-target="#modalDetail<?= $row['id_booking'] ?>" style="cursor:pointer">
+                                    <img src="../assets/images/<?= $row['bukti_bayar'] ?>" class="img-proof shadow" data-bs-toggle="modal" data-bs-target="#modalDetail<?= $row['id_booking'] ?>">
                                 <?php else: ?>
-                                    <span class="text-white-50 small">No File</span>
+                                    <span class="badge bg-secondary opacity-50">Tanpa Lampiran</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="fw-bold text-info">Rp <?= number_format($row['total_harga'], 0, ',', '.') ?></td>
+                            <td>
+                                <div class="text-info fw-800">IDR <?= number_format($row['total_harga'], 0, ',', '.') ?></div>
+                            </td>
                             <td class="text-center">
                                 <?php if(strpos($row['status'], 'menunggu') !== false): ?>
-                                    <a href="konfirmasi.php?aksi=setuju&id=<?= $row['id_booking'] ?>" class="btn btn-info btn-sm px-3 rounded-pill text-dark fw-bold" onclick="return confirm('Setujui pesanan ini?')">Terima</a>
-                                    <a href="konfirmasi.php?aksi=tolak&id=<?= $row['id_booking'] ?>" class="btn btn-outline-danger btn-sm px-3 rounded-pill ms-1" onclick="return confirm('Tolak pesanan ini?')">Tolak</a>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <a href="konfirmasi.php?aksi=setuju&id=<?= $row['id_booking'] ?>" class="btn btn-approve btn-sm px-3 py-2" onclick="return confirm('Verifikasi pembayaran ini?')">SETUJUI</a>
+                                        <a href="konfirmasi.php?aksi=tolak&id=<?= $row['id_booking'] ?>" class="btn btn-reject btn-sm px-3 py-2" onclick="return confirm('Tolak pembayaran ini?')">TOLAK</a>
+                                    </div>
                                 <?php else: ?>
-                                    <span class="badge rounded-pill <?= ($row['status']=='dikonfirmasi' || $row['status']=='berhasil') ? 'bg-success' : 'bg-danger' ?> px-3 py-2 text-uppercase" style="font-size: 0.7rem;">
-                                        <?= $row['status'] ?>
+                                    <?php 
+                                        $status_label = ($row['status']=='dikonfirmasi' || $row['status']=='berhasil') ? 'Sukses' : 'Batal';
+                                        $badge_class = ($row['status']=='dikonfirmasi' || $row['status']=='berhasil') ? 'text-success border-success' : 'text-danger border-danger';
+                                    ?>
+                                    <span class="badge border <?= $badge_class ?> bg-transparent px-3 py-2 text-uppercase" style="letter-spacing: 1px;">
+                                        <?= $status_label ?>
                                     </span>
                                 <?php endif; ?>
                             </td>
                         </tr>
 
-                        <div class="modal fade" id="modalDetail<?= $row['id_booking'] ?>" tabindex="-1" aria-hidden="true">
+                        <div class="modal fade" id="modalDetail<?= $row['id_booking'] ?>" tabindex="-1">
                             <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content shadow-lg">
-                                    <div class="modal-header border-secondary">
-                                        <h5 class="fw-bold text-white mb-0">Verifikasi <span class="text-info">#<?= $row['kode_booking'] ?></span></h5>
+                                <div class="modal-content">
+                                    <div class="modal-header border-0 p-4 pb-0">
+                                        <h5 class="fw-bold m-0">TRANSAKSI <span class="text-info">#<?= $row['kode_booking'] ?></span></h5>
                                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                                     </div>
-                                    <div class="modal-body text-center p-4">
-                                        <img src="../assets/images/<?= $row['bukti_bayar'] ?>" class="img-fluid rounded-4 shadow mb-3 border border-secondary">
-                                        <div class="text-start bg-dark p-3 rounded-4 border border-secondary">
+                                    <div class="modal-body p-4">
+                                        <img src="../assets/images/<?= $row['bukti_bayar'] ?>" class="w-100 rounded-4 shadow-lg border border-secondary mb-4">
+                                        <div class="bg-black bg-opacity-30 p-4 rounded-4 border border-white border-opacity-10">
                                             <div class="mb-3">
-                                                <small class="text-white-50 d-block">Arena Dipesan:</small>
-                                                <b class="text-info" style="font-size: 1.1rem;"><?= strtoupper($row['nama_lapangan']) ?></b>
+                                                <div class="small text-white-50">Fasilitas Arena</div>
+                                                <div class="fw-bold text-info fs-5 text-uppercase"><?= $row['nama_lapangan'] ?></div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-6">
-                                                    <small class="text-white-50 d-block">Nama Pelanggan</small>
-                                                    <b class="text-white"><?= $row['nama_pelanggan'] ?></b>
+                                            <div class="row g-3">
+                                                <div class="col-6 border-end border-white border-opacity-10">
+                                                    <div class="small text-white-50">Nama Member</div>
+                                                    <div class="fw-600 text-white"><?= $row['nama_pelanggan'] ?></div>
                                                 </div>
-                                                <div class="col-6 text-end">
-                                                    <small class="text-white-50 d-block">Total Bayar</small>
-                                                    <b class="text-info">Rp <?= number_format($row['total_harga'], 0, ',', '.') ?></b>
+                                                <div class="col-6">
+                                                    <div class="small text-white-50">Jumlah Transfer</div>
+                                                    <div class="fw-600 text-info">IDR <?= number_format($row['total_harga'], 0, ',', '.') ?></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -209,7 +264,7 @@ $res_batal = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as jml FROM
                         </div>
                         <?php endwhile; ?>
                     <?php else: ?>
-                        <tr><td colspan="5" class="text-center py-5 text-white-50">Data tidak ditemukan.</td></tr>
+                        <tr><td colspan="5" class="text-center py-5 text-white-50 italic">Tidak ada permintaan verifikasi ditemukan pada kategori ini.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

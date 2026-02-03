@@ -13,7 +13,7 @@ if (isset($_POST['register'])) {
 
     $cek_email = mysqli_query($conn, "SELECT email FROM users WHERE email = '$email'");
     if (mysqli_num_rows($cek_email) > 0) {
-        $error = "Email sudah terdaftar, Seng!";
+        $error = "Email sudah terdaftar, silakan gunakan email lain!";
     } else {
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
         $query = mysqli_query($conn, "INSERT INTO users (nama, email, password, role) VALUES ('$nama', '$email', '$password_hash', '$role')");
@@ -21,7 +21,7 @@ if (isset($_POST['register'])) {
         if ($query) {
             $success = "Akun berhasil dibuat! Silakan login.";
         } else {
-            $error = "Gagal daftar, coba lagi.";
+            $error = "Gagal mendaftar, silakan coba lagi.";
         }
     }
 }
@@ -32,154 +32,140 @@ if (isset($_POST['register'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | Trinity Sport</title>
+    <title>Daftar Akun | Centro Arena Luxury</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@800&display=swap');
-        
+        :root {
+            --gold: #c5a059;
+            --dark-obsidian: #050505;
+        }
+
         body { 
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.9)), 
                         url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1920&auto=format&fit=crop'); 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            color: white; 
+            color: #e0e0e0; 
             min-height: 100vh; 
             display: flex; 
             align-items: center; 
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Outfit', sans-serif;
             margin: 0;
             padding: 20px;
         }
 
-        /* STYLE TULISAN TRINITY SPORT SESUAI REQUEST */
+        /* Update Branding sesuai tema Gold & Obsidian */
         .brand-trinity {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 800;
-            font-style: italic;
-            font-size: 2rem;
+            font-weight: 900;
+            font-size: 2.2rem;
             letter-spacing: 2px;
             text-transform: uppercase;
-            background: linear-gradient(to bottom, #ffffff, #bbbbbb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
             display: block;
             line-height: 1;
         }
 
         .brand-sport {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 800;
-            font-style: italic;
-            font-size: 1.8rem;
-            letter-spacing: 4px;
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: 5px;
             text-transform: uppercase;
-            background: linear-gradient(to bottom, #e91e63, #880e4f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold);
             display: block;
             margin-top: 5px;
         }
 
         .card-register { 
-            background: rgba(15, 17, 19, 0.85); 
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(233, 30, 99, 0.4); 
-            border-radius: 25px; 
-            padding: 30px; 
+            background: rgba(10, 10, 10, 0.9); 
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 160, 89, 0.2); 
+            border-radius: 0px; /* Kotak tajam luxury */
+            padding: 45px 35px; 
             width: 100%; 
-            max-width: 400px; 
+            max-width: 420px; 
             margin: auto; 
-            box-shadow: 0 25px 50px rgba(0,0,0,0.7);
-            animation: fadeInUp 0.8s ease forwards;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes shimmer {
-            0% { left: -60%; }
-            100% { left: 150%; }
+        .card-register::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold);
         }
 
         .form-control { 
-            background: rgba(255, 255, 255, 0.05) !important; 
+            background: rgba(255, 255, 255, 0.03) !important; 
             border: 1px solid rgba(255, 255, 255, 0.1) !important; 
             color: #ffffff !important; 
-            border-radius: 12px; 
-            padding: 11px 15px;
-            transition: 0.3s;
+            border-radius: 0px; 
+            padding: 12px 15px;
+            transition: 0.4s;
+            font-size: 0.9rem;
         }
         
         .form-control:focus { 
-            border-color: #e91e63 !important; 
-            transform: scale(1.02);
-            box-shadow: 0 0 15px rgba(233, 30, 99, 0.2); 
+            border-color: var(--gold) !important; 
+            box-shadow: none; 
+            background: rgba(197, 160, 89, 0.05) !important;
         }
 
-        .btn-pink { 
-            background: #e91e63; 
-            color: white; 
-            border-radius: 12px; 
-            font-weight: 700; 
-            padding: 12px; 
+        /* Button Gold Luxury */
+        .btn-gold { 
+            background: var(--gold); 
+            color: #000; 
+            border-radius: 0px; 
+            font-weight: 800; 
+            padding: 14px; 
             border: none; 
             width: 100%; 
             text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-            transition: 0.3s;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            font-size: 0.85rem;
         }
 
-        .btn-pink::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 20%;
-            height: 200%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(30deg);
-            animation: shimmer 3s infinite;
-        }
-
-        .btn-pink:hover { 
-            background: #ff2e7e; 
+        .btn-gold:hover { 
+            background: #e4be77; 
             transform: translateY(-3px); 
-            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.4); 
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); 
         }
 
         .login-link {
             display: block;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
             color: rgba(255, 255, 255, 0.5);
             text-decoration: none;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .login-link b { color: #e91e63; }
+        .login-link b { color: var(--gold); transition: 0.3s; }
+        .login-link:hover b { color: #fff; }
 
-        .msg-box { border-radius: 10px; padding: 10px; margin-bottom: 20px; text-align: center; font-size: 0.85rem; font-weight: 600; }
-        .error-style { background: rgba(255, 61, 113, 0.2); color: #ff9fb8; border: 1px solid rgba(255, 61, 113, 0.3); }
-        .success-style { background: rgba(0, 200, 83, 0.2); color: #69f0ae; border: 1px solid rgba(0, 200, 83, 0.3); }
+        .msg-box { border-radius: 0px; padding: 12px; margin-bottom: 25px; text-align: center; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+        .error-style { background: rgba(255, 0, 0, 0.1); color: #ff6b6b; border: 1px solid rgba(255, 0, 0, 0.2); }
+        .success-style { background: rgba(197, 160, 89, 0.1); color: var(--gold); border: 1px solid var(--gold); }
 
-        #togglePassword { cursor: pointer; color: rgba(255, 255, 255, 0.4); }
+        #togglePassword { cursor: pointer; color: var(--gold); font-size: 1.1rem; }
+        label { letter-spacing: 1px; text-transform: uppercase; font-size: 0.7rem !important; }
     </style>
 </head>
 <body>
 
-<div class="card-register text-center" data-aos="fade-up">
-    <div class="mb-4">
-        <span class="brand-trinity">TRINITY</span>
-        <span class="brand-sport">SPORT</span>
-        <p class="text-white-50 small mt-2" style="font-size: 0.65rem; letter-spacing: 2px;">CREATE YOUR ACCOUNT</p>
+<div class="card-register text-center" data-aos="zoom-in">
+    <div class="mb-5">
+        <span class="brand-trinity">CENTRO</span>
+        <span class="brand-sport">ARENA</span>
+        <p class="text-white-50 mt-3" style="font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;">Bergabung dengan Member Eksklusif</p>
     </div>
 
     <?php if($error): ?>
@@ -193,33 +179,33 @@ if (isset($_POST['register'])) {
     <form action="" method="POST" class="text-start">
         <div class="mb-3">
             <label class="small mb-1 text-white-50 ms-1">Nama Lengkap</label>
-            <input type="text" name="nama" class="form-control" placeholder="Input Nama" required>
+            <input type="text" name="nama" class="form-control" placeholder="Masukkan Nama Anda" required>
         </div>
 
         <div class="mb-3">
-            <label class="small mb-1 text-white-50 ms-1">Email</label>
-            <input type="email" name="email" class="form-control" placeholder="Email@kamu.com" required>
+            <label class="small mb-1 text-white-50 ms-1">Alamat Email</label>
+            <input type="email" name="email" class="form-control" placeholder="email@contoh.com" required>
         </div>
         
         <div class="mb-4">
-            <label class="small mb-1 text-white-50 ms-1">Password</label>
+            <label class="small mb-1 text-white-50 ms-1">Kata Sandi</label>
             <div class="position-relative">
                 <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required style="padding-right: 45px;">
                 <i class="bi bi-eye-slash position-absolute top-50 end-0 translate-middle-y me-3" id="togglePassword"></i>
             </div>
         </div>
 
-        <button type="submit" name="register" class="btn btn-pink">Daftar Sekarang</button>
+        <button type="submit" name="register" class="btn btn-gold shadow">Daftar Sekarang</button>
         
         <a href="login.php" class="login-link">
-            Sudah punya akun? <b>Login di Sini</b>
+            Sudah memiliki akun? <b>Login di Sini</b>
         </a>
     </form>
 </div>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init();
+    AOS.init({ duration: 1000 });
     const togglePassword = document.querySelector('#togglePassword');
     const passwordInput = document.querySelector('#password');
 

@@ -12,74 +12,88 @@ $base_url = (strpos($_SERVER['REQUEST_URI'], '/user/') !== false || strpos($_SER
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trinity Sport Center</title>
+    <title>Centro Arena Luxury</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     
     <style>
-        body { 
-            /* URL gambar disesuaikan agar tetap muncul dari folder manapun */
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), 
-                        url('<?= $base_url ?>assets/images/lapangan-bg.jpg'); 
-            background-size: cover; background-position: center; background-attachment: fixed;
-            color: white; font-family: 'Montserrat', sans-serif;
+        :root {
+            --gold: #c5a059;
+            --dark: #050505;
         }
 
-        .navbar-trinity {
-            background: rgba(0,0,0,0.4); padding: 15px 0;
+        body { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                        url('<?= $base_url ?>assets/images/lapangan-bg.jpg'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: #e0e0e0; font-family: 'Outfit', sans-serif;
+        }
+
+        .navbar-centro {
+            background: rgba(0,0,0,0.3); padding: 20px 0;
             transition: all 0.5s ease; position: fixed;
             width: 100%; top: 0; z-index: 9999;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
         }
         
         .navbar-scrolled {
-            background: rgba(0, 0, 0, 0.9) !important;
-            backdrop-filter: blur(10px); border-bottom: 1px solid #e91e63;
+            background: rgba(5, 5, 5, 0.98) !important;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gold);
         }
 
         .nav-link { 
-            color: white !important; font-weight: 700; margin-left: 20px; 
-            text-transform: uppercase; font-size: 0.85rem; transition: 0.3s;
+            color: rgba(255,255,255,0.8) !important; font-weight: 500; margin-left: 20px; 
+            text-transform: uppercase; font-size: 0.75rem; transition: 0.3s;
+            letter-spacing: 1.5px;
         }
         
-        .nav-link:hover { color: #e91e63 !important; }
+        .nav-link:hover { color: var(--gold) !important; }
 
-        .btn-pink-nav { 
-            background: #e91e63; color: white !important; padding: 8px 25px !important; 
-            border-radius: 50px; text-decoration: none; font-weight: 700; 
+        /* Update Tombol Pink ke Emas */
+        .btn-gold-nav { 
+            background: var(--gold); color: #000 !important; padding: 10px 25px !important; 
+            border-radius: 0px; text-decoration: none; font-weight: 800; 
             margin-left: 20px; transition: 0.3s; border: none;
+            text-transform: uppercase; font-size: 0.75rem;
         }
 
+        .btn-gold-nav:hover { 
+            background: #e4be77; transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Update Dropdown agar serasi */
         .dropdown-menu {
-            background: rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid #e91e63 !important;
+            background: #111 !important;
+            border: 1px solid var(--gold) !important;
+            border-radius: 0;
+            margin-top: 15px !important;
             backdrop-filter: blur(15px);
-            margin-top: 10px !important;
-            z-index: 10001;
-            display: none;
         }
         
-        .dropdown-menu.show {
-            display: block !important;
-        }
-
         .dropdown-item { 
-            color: white !important; font-size: 0.85rem; padding: 10px 20px; 
-            transition: 0.3s; font-weight: 600;
+            color: #fff !important; font-size: 0.8rem; padding: 12px 20px; 
+            transition: 0.3s; font-weight: 500;
         }
-        .dropdown-item:hover { background: #e91e63 !important; }
+        .dropdown-item:hover { background: var(--gold) !important; color: #000 !important; }
+
+        .navbar-brand img {
+            filter: drop-shadow(0 0 5px rgba(197, 160, 89, 0.5));
+        }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-trinity" id="mainNav">
+<nav class="navbar navbar-expand-lg navbar-centro" id="mainNav">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="<?= $base_url ?>index.php">
-            <img src="<?= $base_url ?>assets/images/logo-trinity.png" alt="Logo" style="width: 40px; height: 40px; margin-right: 12px; object-fit: contain;">
-    
-             <span class="fw-bold text-white">TRINITY <span style="color: #e91e63;">SPORT</span></span>
+            <img src="<?= $base_url ?>assets/images/logo-centro.png" alt="Logo" style="width: 45px; height: 45px; margin-right: 12px; object-fit: contain;">
+            <span class="fw-bold text-white" style="letter-spacing: 2px;">CENTRO <span style="color: var(--gold);">ARENA</span></span>
         </a>
         
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -92,7 +106,7 @@ $base_url = (strpos($_SERVER['REQUEST_URI'], '/user/') !== false || strpos($_SER
                 <a class="nav-link" href="<?= $base_url ?>index.php#lapangan">Booking</a>
 
                 <?php if (isset($_SESSION['id_user'])): ?>
-                    <a class="nav-link text-info" href="<?= $base_url ?><?= $_SESSION['role'] ?>/dashboard.php">
+                    <a class="nav-link" href="<?= $base_url ?><?= $_SESSION['role'] ?>/dashboard.php" style="color: var(--gold) !important;">
                         <i class="bi bi-speedometer2"></i> Dashboard
                     </a>
 
@@ -108,12 +122,14 @@ $base_url = (strpos($_SERVER['REQUEST_URI'], '/user/') !== false || strpos($_SER
                     </div>
                 <?php else: ?>
                     <a class="nav-link" href="<?= $base_url ?>login.php">Login</a>
-                    <a class="btn-pink-nav" href="<?= $base_url ?>register.php">Register</a>
+                    <a class="btn-gold-nav" href="<?= $base_url ?>register.php">Register</a>
                 <?php endif; ?>
             </div>
         </div>
     </div>
 </nav>
+
+<div style="margin-top: 100px;"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
